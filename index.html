@@ -265,7 +265,7 @@ input,textarea,select{background:transparent;border:0;outline:none}
 @media (max-width:900px){
   .sidebar{display:none}
   .main{padding:16px 14px 90px}
-  .top{position:sticky;top:0;z-index:20;background:linear-gradient(180deg,var(--bg) 72%,rgba(8,11,20,0));padding:8px 0 10px;gap:10px;margin:-8px 0 12px}
+  .top{position:sticky;top:0;z-index:20;background:linear-gradient(180deg,var(--bg) 72%,rgba(8,11,20,0));padding:8px 0 10px;padding-inline-start:16px;gap:10px;margin:-8px 0 12px}
   .h-title{font-size:21px}
   .year-wrap{grid-template-columns:1fr}
   .hero{min-height:430px;padding:22px 18px 0}
@@ -288,7 +288,7 @@ input,textarea,select{background:transparent;border:0;outline:none}
   .panels{grid-template-columns:1fr}
   .habit{padding:13px 13px}
   .habit .del{display:none}
-  .tab{padding:8px 14px;font-size:13px}
+  .tab{padding:8px 11px;font-size:12.5px}
   .kept .big{font-size:34px}
 }
 @media (max-width:420px){
@@ -312,7 +312,7 @@ input,textarea{text-align:start}
 </div>
 <div class="modal-bg" id="modalBg"><div class="modal" id="modal"></div></div>
 <div class="search-wrap" id="searchWrap"><div class="search-box">
-  <input id="searchInput" placeholder="دوّر في الجولز والهابيتس والليستس والفلوس…" autocomplete="off">
+  <input id="searchInput" placeholder="دوّر في الجولز والعادات والليستس والفلوس…" autocomplete="off">
   <div class="sresults" id="searchResults"></div>
 </div></div>
 <div class="toast" id="toast"></div>
@@ -407,6 +407,7 @@ function load(){
     const raw = localStorage.getItem(KEY);
     if(!raw) return seed();
     const p = migrate(JSON.parse(raw));
+    if(p && p.ui && p.ui.tab==='هابيتس') p.ui.tab='عادات';
     const base = seed();
     return Object.assign(base, p, {ui:Object.assign(base.ui, p.ui||{})});
   }catch(e){ return seed(); }
@@ -422,7 +423,7 @@ function migrate(p){
   (p.goals||[]).forEach(g=>{ if(G[g.title]) g.title=G[g.title]; if(U[g.unit]) g.unit=U[g.unit]; });
   (p.lists||[]).forEach(l=>{ if(L[l.name]) l.name=L[l.name]; });
   ((p.money&&p.money.tx)||[]).forEach(t=>{ if(C[t.cat]) t.cat=C[t.cat]; });
-  if(p.ui && p.ui.tab==='Habits') p.ui.tab='هابيتس';
+  if(p.ui && (p.ui.tab==='Habits' || p.ui.tab==='عادات')) p.ui.tab='عادات';
   if(p.ui && p.ui.tab==='Money') p.ui.tab='فلوس';
   if(p.ui && p.ui.tab==='Lists') p.ui.tab='ليستس';
   if(p.ui && p.ui.sub==='Goals') p.ui.sub='الجولز';
@@ -499,8 +500,8 @@ function renderSidebar(){
   const items = [
     {k:'search', l:'دوّر',  a:'search'},
     {k:'home',   l:'الرئيسية',    a:'tab:2027'},
-    {k:'today',  l:'النهارده',   a:'tab:هابيتس', badge:remaining},
-    {k:'calendar',l:'التقويم',a:'tab:هابيتس'},
+    {k:'today',  l:'النهارده',   a:'tab:عادات', badge:remaining},
+    {k:'calendar',l:'التقويم',a:'tab:عادات'},
     {k:'me',     l:'أنا',      a:'tab:2027'},
     {k:'spaces', l:'مساحات',  a:'tab:ليستس'},
     {k:'create', l:'اعمل',  a:'newGoal'},
@@ -513,7 +514,7 @@ function renderSidebar(){
     </button>`).join('');
 }
 function renderTabs(){
-  const tabs=['2027','هابيتس','فلوس','ليستس'];
+  const tabs=['2027','عادات','فلوس','ليستس'];
   document.getElementById('tabs').innerHTML = tabs.map(t=>
     `<button class="tab ${S.ui.tab===t?'on':''}" data-act="tab:${t}">${t}</button>`).join('');
 }
@@ -628,7 +629,7 @@ function yearMap(){
       <div class="grid-days">${cells.join('')}</div></div>`;
   }).join('');
   const total = Object.keys(S.days).filter(k=>k.startsWith(y+'-')).length;
-  return `<div class="sub" style="margin:14px 0 12px">كل مربع يوم من أيام 2027 — بيتلوّن لما تعلّم هابيتسك في اليوم ده. ${total?`<b style="color:#F6F2E9">${total} يوم متسجل.</b>`:''}</div>
+  return `<div class="sub" style="margin:14px 0 12px">كل مربع يوم من أيام 2027 — بيتلوّن لما تعلّم عاداتك في اليوم ده. ${total?`<b style="color:#F6F2E9">${total} يوم متسجل.</b>`:''}</div>
     <div class="ymap">${cards}</div>`;
 }
 function lookBack(){
@@ -642,7 +643,7 @@ function lookBack(){
   let bestStreak = 0;
   S.habits.forEach(h=>{ bestStreak = Math.max(bestStreak, streakOf(h.id)); });
   return `<div class="stats" style="margin-top:14px">
-      <div class="stat"><div class="n">${best?esc(best.name):'—'}</div><div class="l">أقوى هابيت في ديسمبر</div></div>
+      <div class="stat"><div class="n">${best?esc(best.name):'—'}</div><div class="l">أقوى عادة في ديسمبر</div></div>
       <div class="stat"><div class="n">${logged}</div><div class="l">أيام متسجلة في ديسمبر</div></div>
       <div class="stat"><div class="n">${bestStreak}</div><div class="l">أطول سلسلة حاليًا</div></div>
     </div>
@@ -683,8 +684,8 @@ function viewHabits(){
   const done = S.habits.filter(h=>rec.habits && rec.habits[h.id]).length;
   const header = `<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 0 14px;flex-wrap:wrap">
       <div><div class="h">${DAYS[dObj.getDay()]} ${dObj.getDate()} ${MONTHS[dObj.getMonth()]}</div>
-      <div class="sub">${done} من ${S.habits.length} هابيت</div></div>
-      <button class="btn sm" data-act="editHabits">عدّل الهابيتس</button>
+      <div class="sub">${done} من ${S.habits.length} عادات</div></div>
+      <button class="btn sm" data-act="editHabits">عدّل العادات</button>
     </div>`;
   const habitCards = S.habits.map(h=>{
     const on = !!(rec.habits && rec.habits[h.id]);
@@ -713,7 +714,7 @@ function viewHabits(){
       </div>
       <div class="moods">${moods}</div>
       <textarea class="jtext" id="jtext" placeholder="اليوم كان إيه؟">${esc(rec.journal||'')}</textarea>
-      <div class="connected"><span>متوصل بـ ${S.habits.length} هابيت</span>
+      <div class="connected"><span>متوصل بـ ${S.habits.length} عادات</span>
         <span class="auto">بيتحفظ لوحده</span></div>
     </div>`;
 }
@@ -839,7 +840,7 @@ function goalModal(goal){
       <div><label>وصلت لكام</label><input id="mgCur" inputmode="numeric" value="${g.cur}"></div>
     </div>
     <div class="mrow"><label>الوحدة (كتب، تمرينة، ج.م…)</label><input id="mgUnit" value="${esc(g.unit)}" placeholder="كتب"></div>
-    <div class="mrow"><label>بمساعدة هابيت</label><select id="mgHabit"><option value="">— مفيش —</option>
+    <div class="mrow"><label>بمساعدة عادة</label><select id="mgHabit"><option value="">— مفيش —</option>
       ${S.habits.map(h=>`<option value="${h.id}" ${h.id===g.habitId?'selected':''}>${esc(h.name)}</option>`).join('')}</select></div>
     <div class="mact">
       <button class="btn" data-act="closeModal">إلغاء</button>
@@ -858,13 +859,13 @@ function subModal(goalId){
       <button class="btn primary" data-act="subSave:${goalId}">ضيف</button></div>`);
 }
 function habitsModal(){
-  openModal(`<h3>عدّل الهابيتس</h3>
+  openModal(`<h3>عدّل العادات</h3>
     ${S.habits.map(h=>`<div class="mrow" style="display:flex;gap:8px;align-items:center">
         <span style="width:22px;display:grid;place-items:center">${hicon(h.icon, 19, h.color)}</span>
         <input value="${esc(h.name)}" data-habitname="${h.id}" style="flex:1;background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:12px;padding:10px 12px">
         <button class="btn sm" data-act="habitDel:${h.id}">✕</button></div>`).join('')}
     <div class="mrow" style="display:flex;gap:8px;margin-top:14px">
-      <input id="newHabit" placeholder="هابيت جديد" style="flex:1;background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:12px;padding:10px 12px">
+      <input id="newHabit" placeholder="عادة جديدة" style="flex:1;background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:12px;padding:10px 12px">
       <button class="btn" data-act="habitAdd">ضيف</button>
     </div>
     <div class="mact"><button class="btn primary" data-act="closeModal">تمام</button></div>`);
@@ -890,7 +891,7 @@ function render(){
   renderSidebar(); renderTabs();
   const t = S.ui.tab;
   let html='';
-  if(t==='هابيتس') html = viewHabits();
+  if(t==='عادات') html = viewHabits();
   else if(t==='فلوس') html = viewMoney();
   else if(t==='ليستس') html = viewLists();
   else html = view2027();
@@ -1053,7 +1054,7 @@ document.addEventListener('click', e=>{
   }
   if(a==='resetAsk'){
     openModal(`<h3>تمسح كل حاجة؟</h3>
-      <div class="sub" style="margin-bottom:6px">ده هيمسح كل الهابيتس والجولز والملاحظات على الجهاز ده. نزّل باك أب الأول لو عايز تحتفظ بحاجة.</div>
+      <div class="sub" style="margin-bottom:6px">ده هيمسح كل العادات والجولز والملاحظات على الجهاز ده. نزّل باك أب الأول لو عايز تحتفظ بحاجة.</div>
       <div class="mact"><button class="btn" data-act="closeModal">سيب بياناتي</button>
       <button class="btn primary" data-act="resetDo" style="background:#FFB4A8">امسح</button></div>`); return;
   }
@@ -1102,10 +1103,10 @@ function openSearch(){
 function runSearch(q){
   const box = document.getElementById('searchResults');
   q = (q||'').trim().toLowerCase();
-  if(!q){ box.innerHTML='<div class="sres" style="color:var(--muted2)">اكتب عشان تدوّر في جولزك وهابيتسك وليستسك وفلوسك.</div>'; return; }
+  if(!q){ box.innerHTML='<div class="sres" style="color:var(--muted2)">اكتب عشان تدوّر في جولزك وعاداتك وليستسك وفلوسك.</div>'; return; }
   const out=[];
   S.goals.filter(g=>g.title.toLowerCase().includes(q)).forEach(g=>out.push({kind:'جول', label:g.title, sub:`${fmt(g.cur)} من ${fmt(g.target)}`, act:'tab:2027'}));
-  S.habits.filter(h=>h.name.toLowerCase().includes(q)).forEach(h=>out.push({kind:'هابيت', label:h.name, sub:'هابيتس', act:'tab:هابيتس'}));
+  S.habits.filter(h=>h.name.toLowerCase().includes(q)).forEach(h=>out.push({kind:'عادة', label:h.name, sub:'عادات', act:'tab:عادات'}));
   S.lists.forEach(l=>{
     if(l.name.toLowerCase().includes(q)) out.push({kind:'ليستة', label:l.name, sub:`${l.items.length} عنصر`, act:'tab:ليستس'});
     l.items.filter(i=>i.text.toLowerCase().includes(q)).forEach(i=>out.push({kind:'عنصر', label:i.text, sub:l.name, act:'tab:ليستس'}));
