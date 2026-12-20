@@ -149,6 +149,7 @@ input,textarea,select{background:transparent;border:0;outline:none}
   font-size:14.5px;line-height:1.5;resize:vertical}
 .jtext::placeholder{color:var(--muted2)}
 .connected{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;color:var(--muted);font-size:12.5px}
+.auto{background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:999px;padding:5px 11px;font-size:11.5px;font-weight:700;color:var(--muted)}
 
 /* ---------- money ---------- */
 .money-top{display:grid;grid-template-columns:1.15fr 1fr;gap:16px}
@@ -282,6 +283,7 @@ input,textarea,select{background:transparent;border:0;outline:none}
   .stats .stat:last-child:nth-child(odd){grid-column:1/-1}
   .panels{grid-template-columns:1fr}
   .habit{padding:13px 13px}
+  .habit .del{display:none}
   .tab{padding:8px 14px;font-size:13px}
   .kept .big{font-size:34px}
 }
@@ -320,7 +322,8 @@ const HICON = {
   plan:'<path d="M6 4.5h12v15H6z"/><path d="M9 9.5l1.8 1.8L14.5 7.7"/><path d="M9 15h6"/>',
   star:'<path d="M12 4l2.4 4.9 5.4.8-3.9 3.8.9 5.4-4.8-2.5-4.8 2.5.9-5.4L4.2 9.7l5.4-.8z"/>',
   heart:'<path d="M12 20s-7-4.4-7-9a3.9 3.9 0 0 1 7-2.4A3.9 3.9 0 0 1 19 11c0 4.6-7 9-7 9z"/>',
-  money:'<path d="M4 7.5h16v9H4z"/><circle cx="12" cy="12" r="2.2"/><path d="M7 10.2v3.6M17 10.2v3.6"/>'
+  money:'<path d="M4 7.5h16v9H4z"/><circle cx="12" cy="12" r="2.2"/><path d="M7 10.2v3.6M17 10.2v3.6"/>',
+  flame:'<path d="M12 3.5c3 3.4 5.2 5.6 5.2 8.6A5.2 5.2 0 0 1 12 17.3a5.2 5.2 0 0 1-5.2-5.2c0-3 2.2-5.2 5.2-8.6z"/><path d="M12 13.2a2 2 0 0 0 2-2c0-1.1-.9-1.9-2-3-1.1 1.1-2 1.9-2 3a2 2 0 0 0 2 2z"/>'
 };
 function hicon(key, size, color){
   const p = HICON[key] || HICON.star;
@@ -663,7 +666,7 @@ function viewHabits(){
     return `<div class="habit ${on?'done':''}" style="background:linear-gradient(100deg,${h.color}26,${h.color}0d)">
       <div class="hic" style="background:${h.color}33">${hicon(h.icon, 21, h.color)}</div>
       <div class="hname">${esc(h.name)}</div>
-      <div class="hstreak">${st?`🔥 ${st}`:''}</div>
+      <div class="hstreak">${st?`${hicon('flame', 13, 'rgba(255,255,255,.8)')}<span>${st}</span>`:''}</div>
       <button class="del" data-act="habitDel:${h.id}" aria-label="Remove ${esc(h.name)}">✕</button>
       <button class="chk" data-act="toggle:${h.id}" aria-label="Toggle ${esc(h.name)}" aria-pressed="${on}">
         <svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></button>
@@ -685,7 +688,7 @@ function viewHabits(){
       <div class="moods">${moods}</div>
       <textarea class="jtext" id="jtext" placeholder="How was the day?">${esc(rec.journal||'')}</textarea>
       <div class="connected"><span>Connected to ${S.habits.length} habits</span>
-        <button class="btn sm" data-act="saveJournal">Saved</button></div>
+        <span class="auto">Autosaved</span></div>
     </div>`;
 }
 
