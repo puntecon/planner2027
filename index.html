@@ -609,7 +609,7 @@ function goalsPanel(){
 }
 function yearMap(){
   const y = 2027;
-  const WD = ['S','M','T','W','T','F','S'];
+  const WD = ['ح','ن','ث','ر','خ','ج','س'];
   const cards = MONTHS.map((m,mi)=>{
     const days = new Date(y,mi+1,0).getDate();
     const firstDow = new Date(y,mi,1).getDay();
@@ -918,7 +918,7 @@ function addRec(){
   const amt=parseFloat(String(a.value).replace(/[^\d.]/g,''));
   if(!n.value.trim() || !isFinite(amt)||amt<=0){ toast('اكتب الاسم والمبلغ'); return; }
   S.money.recurring.push({id:uid('r'), name:n.value.trim(), amount:amt});
-  save(); render(); toast('Added');
+  save(); render(); toast('اتضاف');
 }
 function addListItem(lid){
   const list = S.lists.find(l=>l.id===lid); if(!list) return;
@@ -977,7 +977,7 @@ document.addEventListener('click', e=>{
   if(a==='goalMenu'||a==='goalEdit'){ goalModal(S.goals.find(g=>g.id===b)); return; }
   if(a==='goalPlus'){
     const g=S.goals.find(x=>x.id===b);
-    if(g){ g.cur = Math.min(g.target, g.cur+1); save(); render(); toast(`${g.cur} of ${g.target}`); }
+    if(g){ g.cur = Math.min(g.target, g.cur+1); save(); render(); toast(`${g.cur} من ${g.target} ${g.unit||''}`.trim()); }
     return;
   }
   if(a==='goalSave'){ saveGoal(b||''); return; }
