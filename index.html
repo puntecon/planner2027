@@ -1,12 +1,15 @@
 <!doctype html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0A0D16">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>2027 — My Year</title>
+<title>2027 — سنتي</title>
 <style>
 :root{
   --bg:#080B14; --bg2:#0B0F1B; --card:#141A28; --card2:#1A2132; --card3:#212A3E;
@@ -18,7 +21,7 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;background:var(--bg);color:var(--txt)}
 body{
-  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-family:"Cairo",-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Inter,Roboto,"Helvetica Neue",Arial,sans-serif;
   font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased;overscroll-behavior-y:none;
 }
 button,input,textarea,select{font:inherit;color:inherit}
@@ -40,15 +43,15 @@ input,textarea,select{background:transparent;border:0;outline:none}
 .sb-item svg{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .sb-item:hover{background:rgba(255,255,255,.05);color:var(--txt)}
 .sb-item.on{background:rgba(255,255,255,.09);color:var(--txt)}
-.sb-badge{position:absolute;top:4px;right:12px;min-width:17px;height:17px;border-radius:99px;background:#FF6B6B;color:#190606;
+.sb-badge{position:absolute;top:4px;inset-inline-end:12px;min-width:17px;height:17px;border-radius:99px;background:#FF6B6B;color:#190606;
   font-size:10px;font-weight:800;display:grid;place-items:center;padding:0 4px}
 .sb-gap{flex:1}
 
 /* ---------- main ---------- */
 .main{flex:1;min-width:0;padding:22px 30px 60px;max-width:1520px;margin:0 auto}
 .top{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-bottom:20px}
-.h-title{font-size:26px;font-weight:800;letter-spacing:-.5px;margin:0}
-.tabs{display:flex;gap:2px;background:rgba(255,255,255,.055);padding:5px;border-radius:999px;overflow-x:auto;scrollbar-width:none}
+.h-title{font-size:26px;font-weight:800;letter-spacing:-.5px;margin:0;flex:0 0 auto}
+.tabs{display:flex;gap:2px;background:rgba(255,255,255,.055);padding:5px;border-radius:999px;overflow-x:auto;scrollbar-width:none;min-width:0}
 .tabs::-webkit-scrollbar{display:none}
 .tab{padding:8px 18px;border-radius:999px;font-size:14px;font-weight:700;color:var(--muted);white-space:nowrap;transition:.15s}
 .tab.on{background:#2B3348;color:#fff;box-shadow:0 1px 0 rgba(255,255,255,.06) inset}
@@ -95,16 +98,16 @@ input,textarea,select{background:transparent;border:0;outline:none}
 .goal{background:var(--card);border:1px solid var(--line);border-radius:var(--r2);padding:16px;position:relative;transition:.18s}
 .goal:hover{border-color:var(--line2);transform:translateY(-1px)}
 .goal .row1{display:flex;gap:13px;align-items:flex-start}
-.goal .gname{font-size:16px;font-weight:800;letter-spacing:-.2px;line-height:1.25;padding-right:22px}
+.goal .gname{font-size:16px;font-weight:800;letter-spacing:-.2px;line-height:1.25;padding-inline-end:22px}
 .goal .gcat{font-size:12px;font-weight:700;margin-top:3px}
 .goal .counter{font-size:13px;font-weight:700;color:var(--txt);margin-top:12px;font-variant-numeric:tabular-nums}
 .goal .helped{display:inline-flex;align-items:center;gap:7px;margin-top:11px;background:rgba(255,255,255,.06);
   border:1px solid var(--line);border-radius:999px;padding:5px 11px 5px 6px;font-size:12px;font-weight:700;color:var(--txt)}
 .goal .helped .dot{width:20px;height:20px;border-radius:6px;display:grid;place-items:center;font-size:12px}
-.goal .plus{position:absolute;right:14px;bottom:14px;width:38px;height:38px;border-radius:12px;font-size:22px;font-weight:700;
+.goal .plus{position:absolute;inset-inline-end:14px;bottom:14px;width:38px;height:38px;border-radius:12px;font-size:22px;font-weight:700;
   display:grid;place-items:center;color:#0B0F1B;transition:.15s}
 .goal .plus:active{transform:scale(.92)}
-.goal .menu{position:absolute;top:12px;right:10px;color:var(--muted2);font-size:18px;letter-spacing:1px;padding:2px 6px;border-radius:8px}
+.goal .menu{position:absolute;top:12px;inset-inline-end:10px;color:var(--muted2);font-size:18px;letter-spacing:1px;padding:2px 6px;border-radius:8px}
 .goal .menu:hover{background:rgba(255,255,255,.08);color:var(--txt)}
 .subs{margin-top:12px;display:flex;flex-direction:column;gap:8px;border-top:1px dashed var(--line);padding-top:11px}
 .subgoal{display:flex;align-items:center;gap:9px;font-size:12.5px;color:var(--muted)}
@@ -165,9 +168,9 @@ input,textarea,select{background:transparent;border:0;outline:none}
 .bar.out{background:#39425A}
 .barlbl{font-size:11px;color:var(--muted);font-weight:700}
 .tx{width:100%;border-collapse:collapse;margin-top:6px}
-.tx th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted2);font-weight:700;padding:8px 6px;border-bottom:1px solid var(--line)}
+.tx th{text-align:start;font-size:11px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted2);font-weight:700;padding:8px 6px;border-bottom:1px solid var(--line)}
 .tx td{padding:11px 6px;border-bottom:1px solid var(--line);font-size:13.5px}
-.tx td.amt{text-align:right;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tx td.amt{text-align:end;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
 .tx td.amt.out{color:#FFB4A8}
 .tx td.amt.in{color:#8CF0BE}
 .tx .cat{font-size:11.5px;color:var(--muted)}
@@ -256,6 +259,7 @@ input,textarea,select{background:transparent;border:0;outline:none}
 .foot{color:var(--muted2);font-size:11.5px;text-align:center;margin:28px 0 4px;line-height:1.9}
 .foot button{color:var(--muted);font-size:11.5px;font-weight:700;text-decoration:underline;text-underline-offset:2px}
 .hide{display:none!important}
+.h-title,.h,.gname,.hname,.lname,.panel h3,.mcard .mn,.stat .l,.sub,.foot,.chip,.tab,.stab,.btn{letter-spacing:0}
 
 /* ---------- phone ---------- */
 @media (max-width:900px){
@@ -291,6 +295,8 @@ input,textarea,select{background:transparent;border:0;outline:none}
   .goal .gname{font-size:15px}
   .hero .yr{font-size:56px}
 }
+input,textarea{text-align:start}
+[dir="rtl"] .ring svg{transform:rotate(-90deg)}
 </style>
 </head>
 <body>
@@ -298,7 +304,7 @@ input,textarea,select{background:transparent;border:0;outline:none}
   <nav class="sidebar" id="sidebar"></nav>
   <main class="main">
     <div class="top">
-      <h1 class="h-title" id="pageTitle">Me</h1>
+      <h1 class="h-title" id="pageTitle">أنا</h1>
       <div class="tabs" id="tabs"></div>
     </div>
     <section id="view"></section>
@@ -306,7 +312,7 @@ input,textarea,select{background:transparent;border:0;outline:none}
 </div>
 <div class="modal-bg" id="modalBg"><div class="modal" id="modal"></div></div>
 <div class="search-wrap" id="searchWrap"><div class="search-box">
-  <input id="searchInput" placeholder="Search goals, habits, lists, money…" autocomplete="off">
+  <input id="searchInput" placeholder="دوّر في الجولز والهابيتس والليستس والفلوس…" autocomplete="off">
   <div class="sresults" id="searchResults"></div>
 </div></div>
 <div class="toast" id="toast"></div>
@@ -347,16 +353,16 @@ function moodFace(i, size, color){
 /* ============ data ============ */
 const KEY = 'planner2027.v2';
 const CATS = [
-  {id:'work',   name:'Work',   color:'#FFC46B'},
-  {id:'health', name:'Health', color:'#6EE7A8'},
-  {id:'money',  name:'Money',  color:'#8AB4FF'},
-  {id:'growth', name:'Growth', color:'#C79BFF'},
-  {id:'people', name:'People', color:'#FF9EB5'},
+  {id:'work',   name:'الشغل',   color:'#FFC46B'},
+  {id:'health', name:'الصحة', color:'#6EE7A8'},
+  {id:'money',  name:'الفلوس',  color:'#8AB4FF'},
+  {id:'growth', name:'التطوير', color:'#C79BFF'},
+  {id:'people', name:'الناس', color:'#FF9EB5'},
 ];
-const cat = id => (typeof S!=='undefined'&&S.cats?S.cats:[]).concat(CATS).find(c=>c.id===id) || {id:'growth',name:'Growth',color:'#C79BFF'};
+const cat = id => (typeof S!=='undefined'&&S.cats?S.cats:[]).concat(CATS).find(c=>c.id===id) || {id:'growth',name:'التطوير',color:'#C79BFF'};
 const HCOLORS = ['#6EE7A8','#8AB4FF','#FFC46B','#C79BFF','#FF9EB5','#5EEAD4','#FDBA74'];
-const MOODS = [{l:'Rough'},{l:'Low'},{l:'Okay'},{l:'Good'},{l:'Great'}];
-const TX_CATS = ['Food','Drinks','Transport','Bills','Rent','Gym','Shopping','Other','Income'];
+const MOODS = [{l:'صعب'},{l:'وحش'},{l:'عادي'},{l:'حلو'},{l:'تحفة'}];
+const TX_CATS = ['أكل','مشروبات','مواصلات','فواتير','إيجار','جيم','تسوق','تاني','دخل'];
 
 function iso(d){const x=new Date(d.getTime()-d.getTimezoneOffset()*60000);return x.toISOString().slice(0,10);}
 const todayISO = () => iso(new Date());
@@ -364,35 +370,35 @@ function parseISO(s){const [y,m,d]=s.split('-').map(Number);return new Date(y,m-
 
 function seed(){
   const H = [
-    {id:'h_quran', name:'Quran wird',        icon:'quran'},
-    {id:'h_pray',  name:'Five prayers',      icon:'prayer'},
-    {id:'h_eng',   name:'English practice',  icon:'speech'},
-    {id:'h_read',  name:'Read 10 pages',     icon:'read'},
-    {id:'h_gym',   name:'Gym',               icon:'gym'},
-    {id:'h_water', name:'8 glasses of water',icon:'water'},
-    {id:'h_plan',  name:'Plan tomorrow',     icon:'plan'},
+    {id:'h_quran', name:'ورد القرآن',        icon:'quran'},
+    {id:'h_pray',  name:'الصلوات الخمس',      icon:'prayer'},
+    {id:'h_eng',   name:'إنجليزي',  icon:'speech'},
+    {id:'h_read',  name:'قراية',     icon:'read'},
+    {id:'h_gym',   name:'جيم',               icon:'gym'},
+    {id:'h_water', name:'مية',icon:'water'},
+    {id:'h_plan',  name:'خطة بكرة',     icon:'plan'},
   ].map((h,i)=>({...h, color:HCOLORS[i%HCOLORS.length]}));
   return {
-    v:2, line:'',
+    v:3, line:'',
     goals:[
-      {id:'g1', title:'Read 24 books',           catId:'growth', unit:'books',    target:24,  cur:0, habitId:'h_read',  subs:[]},
-      {id:'g2', title:'Train 156 times',         catId:'health', unit:'sessions', target:156, cur:0, habitId:'h_gym',   subs:[]},
-      {id:'g3', title:'Save every month',        catId:'money',  unit:'months',   target:12,  cur:0, habitId:'h_plan',  subs:[]},
-      {id:'g4', title:'Write 100 EGX stories',   catId:'work',   unit:'stories',  target:100, cur:0, habitId:null,      subs:[]},
-      {id:'g5', title:'Call family every week',  catId:'people', unit:'weeks',    target:52,  cur:0, habitId:null,      subs:[]},
+      {id:'g1', title:'اقرأ 24 كتاب',           catId:'growth', unit:'كتب',    target:24,  cur:0, habitId:'h_read',  subs:[]},
+      {id:'g2', title:'اتمرن 156 مرة',         catId:'health', unit:'تمرينة', target:156, cur:0, habitId:'h_gym',   subs:[]},
+      {id:'g3', title:'أوفر كل شهر',        catId:'money',  unit:'شهور',   target:12,  cur:0, habitId:'h_plan',  subs:[]},
+      {id:'g4', title:'اكتب 100 موضوع عن البورصة',   catId:'work',   unit:'موضوع',  target:100, cur:0, habitId:null,      subs:[]},
+      {id:'g5', title:'كلم أهلي كل أسبوع',  catId:'people', unit:'أسابيع',    target:52,  cur:0, habitId:null,      subs:[]},
     ],
     habits:H,
     days:{},
     money:{tx:[], recurring:[]},
     lists:[
-      {id:'l1', name:'Books',   color:'#8AB4FF', items:[]},
-      {id:'l2', name:'Films',   color:'#C79BFF', items:[]},
-      {id:'l3', name:'Places',  color:'#6EE7A8', items:[]},
-      {id:'l4', name:'Gifts',   color:'#FF9EB5', items:[]},
-      {id:'l5', name:'To buy',  color:'#FFC46B', items:[]},
+      {id:'l1', name:'كتب',   color:'#8AB4FF', items:[]},
+      {id:'l2', name:'أفلام',   color:'#C79BFF', items:[]},
+      {id:'l3', name:'أماكن',  color:'#6EE7A8', items:[]},
+      {id:'l4', name:'هدايا',   color:'#FF9EB5', items:[]},
+      {id:'l5', name:'حاجات هشتريها',  color:'#FFC46B', items:[]},
     ],
     lookback:{keep:'',stop:'',start:''},
-    ui:{tab:'2027', sub:'Goals', cat:'all', day:todayISO(), weekStart:null}
+    ui:{tab:'2027', sub:'الجولز', cat:'all', day:todayISO(), weekStart:null}
   };
 }
 let S = load();
@@ -400,21 +406,41 @@ function load(){
   try{
     const raw = localStorage.getItem(KEY);
     if(!raw) return seed();
-    const p = JSON.parse(raw);
+    const p = migrate(JSON.parse(raw));
     const base = seed();
     return Object.assign(base, p, {ui:Object.assign(base.ui, p.ui||{})});
   }catch(e){ return seed(); }
 }
-function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){ toast('Storage full'); } }
+function migrate(p){
+  if(!p || p.v>=3) return p;
+  const H={'Quran wird':'ورد القرآن','Five prayers':'الصلوات الخمس','English practice':'إنجليزي','Read 10 pages':'قراية','Gym':'جيم','8 glasses of water':'مية','Plan tomorrow':'خطة بكرة'};
+  const G={'Read 24 books':'اقرأ 24 كتاب','Train 156 times':'اتمرن 156 مرة','Save every month':'أوفر كل شهر','Write 100 EGX stories':'اكتب 100 موضوع عن البورصة','Call family every week':'كلم أهلي كل أسبوع'};
+  const L={'Books':'كتب','Films':'أفلام','Places':'أماكن','Gifts':'هدايا','To buy':'حاجات هشتريها'};
+  const U={'books':'كتب','sessions':'تمرينة','months':'شهور','stories':'موضوع','weeks':'أسابيع','times':'مرة'};
+  const C={'Food':'أكل','Drinks':'مشروبات','Transport':'مواصلات','Bills':'فواتير','Rent':'إيجار','Gym':'جيم','Shopping':'تسوق','Other':'تاني','Income':'دخل'};
+  (p.habits||[]).forEach(h=>{ if(H[h.name]) h.name=H[h.name]; });
+  (p.goals||[]).forEach(g=>{ if(G[g.title]) g.title=G[g.title]; if(U[g.unit]) g.unit=U[g.unit]; });
+  (p.lists||[]).forEach(l=>{ if(L[l.name]) l.name=L[l.name]; });
+  ((p.money&&p.money.tx)||[]).forEach(t=>{ if(C[t.cat]) t.cat=C[t.cat]; });
+  if(p.ui && p.ui.tab==='Habits') p.ui.tab='هابيتس';
+  if(p.ui && p.ui.tab==='Money') p.ui.tab='فلوس';
+  if(p.ui && p.ui.tab==='Lists') p.ui.tab='ليستس';
+  if(p.ui && p.ui.sub==='Goals') p.ui.sub='الجولز';
+  if(p.ui && p.ui.sub==='Year map') p.ui.sub='خريطة السنة';
+  if(p.ui && p.ui.sub==='Look back at 2026') p.ui.sub='لوك باك 2026';
+  p.v=3;
+  return p;
+}
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){ toast('المساحة اتملت'); } }
 const uid = p => p + Math.random().toString(36).slice(2,8);
 
 /* ============ helpers ============ */
 const esc = s => String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt = n => (Math.round(n*100)/100).toLocaleString('en-US',{maximumFractionDigits:2});
-const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
-const MONS=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
-const DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
-const DSHORT=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const MONTHS=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+const MONS=['ينا','فبر','مار','أبر','ماي','يون','يول','أغس','سبت','أكت','نوف','ديس'];
+const DAYS=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+const DSHORT=['أحد','اتنين','تلات','أربع','خميس','جمعة','سبت'];
 
 function ring(pct, size, color, opts){
   opts = opts||{};
@@ -471,13 +497,13 @@ const ICONS = {
 function renderSidebar(){
   const remaining = Math.max(0, S.habits.length - dayDone(todayISO()));
   const items = [
-    {k:'search', l:'Search',  a:'search'},
-    {k:'home',   l:'Home',    a:'tab:2027'},
-    {k:'today',  l:'Today',   a:'tab:Habits', badge:remaining},
-    {k:'calendar',l:'Calendar',a:'tab:Habits'},
-    {k:'me',     l:'Me',      a:'tab:2027'},
-    {k:'spaces', l:'Spaces',  a:'tab:Lists'},
-    {k:'create', l:'Create',  a:'newGoal'},
+    {k:'search', l:'دوّر',  a:'search'},
+    {k:'home',   l:'الرئيسية',    a:'tab:2027'},
+    {k:'today',  l:'النهارده',   a:'tab:هابيتس', badge:remaining},
+    {k:'calendar',l:'التقويم',a:'tab:هابيتس'},
+    {k:'me',     l:'أنا',      a:'tab:2027'},
+    {k:'spaces', l:'مساحات',  a:'tab:ليستس'},
+    {k:'create', l:'اعمل',  a:'newGoal'},
   ];
   document.getElementById('sidebar').innerHTML = items.map((it,i)=>`
     ${i===4?'<div class="sb-gap"></div>':''}
@@ -487,7 +513,7 @@ function renderSidebar(){
     </button>`).join('');
 }
 function renderTabs(){
-  const tabs=['2027','Habits','Money','Lists'];
+  const tabs=['2027','هابيتس','فلوس','ليستس'];
   document.getElementById('tabs').innerHTML = tabs.map(t=>
     `<button class="tab ${S.ui.tab===t?'on':''}" data-act="tab:${t}">${t}</button>`).join('');
 }
@@ -497,9 +523,9 @@ function daysTo2027(){
   const now = new Date();
   const target = new Date(2027,0,1);
   const d = Math.ceil((target - new Date(now.getFullYear(),now.getMonth(),now.getDate()))/86400000);
-  if(d > 0) return d + (d===1?' day to go':' days to go');
-  if(d === 0) return '2027 starts today';
-  return Math.abs(d) + ' days into 2027';
+  if(d > 0) return d===1 ? 'فاضل يوم واحد' : 'فاضل ' + d + ' يوم';
+  if(d === 0) return '2027 بدأت النهارده';
+  return 'دخلنا في 2027 بـ ' + Math.abs(d) + ' يوم';
 }
 function heroArt(){
   return `<svg class="art" viewBox="0 0 400 200" preserveAspectRatio="none" aria-hidden="true">
@@ -527,23 +553,23 @@ function heroArt(){
   </svg>`;
 }
 function view2027(){
-  const sub = S.ui.sub || 'Goals';
+  const sub = S.ui.sub || 'الجولز';
   const hero = `
   <div class="hero">
     <div class="yr">2027</div>
     <div class="dg">${daysTo2027()}</div>
     <div class="linebox">
-      <label>One line for the year</label>
-      <input id="yearLine" value="${esc(S.line)}" placeholder="2027 is the year I…" autocomplete="off">
+      <label>سطر واحد للسنة</label>
+      <input id="yearLine" value="${esc(S.line)}" placeholder="2027 هي السنة اللي…" autocomplete="off">
     </div>
     <div class="artwrap">${heroArt()}</div>
   </div>`;
   const subtabs = `<div class="subtabs">
-      ${['Goals','Year map','Look back at 2026'].map(t=>`<button class="stab ${sub===t?'on':''}" data-act="sub:${t}">${t}</button>`).join('')}
+      ${['الجولز','خريطة السنة','لوك باك 2026'].map(t=>`<button class="stab ${sub===t?'on':''}" data-act="sub:${t}">${t}</button>`).join('')}
     </div>`;
   let body = '';
-  if(sub==='Goals') body = goalsPanel();
-  else if(sub==='Year map') body = yearMap();
+  if(sub==='الجولز') body = goalsPanel();
+  else if(sub==='خريطة السنة') body = yearMap();
   else body = lookBack();
   return `<div class="year-wrap">${hero}<div>${subtabs}${body}</div></div>`;
 }
@@ -551,16 +577,16 @@ function goalsPanel(){
   const filter = S.ui.cat || 'all';
   const list = S.goals.filter(g => filter==='all' || g.catId===filter);
   const chips = `<div class="catrow">
-    <button class="chip ${filter==='all'?'on':''}" ${filter==='all'?'style="background:#F6F2E9"':''} data-act="cat:all">All</button>
+    <button class="chip ${filter==='all'?'on':''}" ${filter==='all'?'style="background:#F6F2E9"':''} data-act="cat:all">الكل</button>
     ${CATS.map(c=>`<button class="chip ${filter===c.id?'on':''}" ${filter===c.id?`style="background:${c.color}"`:''} data-act="cat:${c.id}">${c.name}</button>`).join('')}
-    <button class="chip add" data-act="newCat">+ Add</button>
+    <button class="chip add" data-act="newCat">+ ضيف</button>
   </div>`;
   const cards = list.map(g=>{
     const c = cat(g.catId);
     const p = pctOf(g.cur, g.target);
     const habit = S.habits.find(h=>h.id===g.habitId);
     return `<article class="goal">
-      <button class="menu" data-act="goalMenu:${g.id}" aria-label="Goal options">···</button>
+      <button class="menu" data-act="goalMenu:${g.id}" aria-label="خيارات الجول">···</button>
       <div class="row1">
         ${ring(p, 56, c.color)}
         <div style="min-width:0">
@@ -568,18 +594,18 @@ function goalsPanel(){
           <div class="gcat" style="color:${c.color}">${c.name}</div>
         </div>
       </div>
-      <div class="counter">${fmt(g.cur)} of ${fmt(g.target)} ${esc(g.unit)}</div>
-      ${habit?`<div class="helped"><span class="dot" style="background:${habit.color}33">${hicon(habit.icon, 13, habit.color)}</span>Helped by ${esc(habit.name)}</div>`:''}
+      <div class="counter">${fmt(g.cur)} من ${fmt(g.target)} ${esc(g.unit)}</div>
+      ${habit?`<div class="helped"><span class="dot" style="background:${habit.color}33">${hicon(habit.icon, 13, habit.color)}</span>بمساعدة ${esc(habit.name)}</div>`:''}
       ${g.subs && g.subs.length?`<div class="subs">${g.subs.map(s=>`
         <div class="subgoal">${ring(pctOf(s.cur,s.target),26,c.color,{stroke:4,font:9})}
           <span style="flex:1">${esc(s.title)} <b>${fmt(s.cur)}/${fmt(s.target)}</b></span>
           <button class="icon-btn" data-act="subPlus:${g.id}:${s.id}" style="width:26px;height:26px">+</button>
         </div>`).join('')}</div>`:''}
-      <button class="plus" style="background:${c.color}" data-act="goalPlus:${g.id}" aria-label="Add progress to ${esc(g.title)}">+</button>
+      <button class="plus" style="background:${c.color}" data-act="goalPlus:${g.id}" aria-label="زوّد تقدّم ${esc(g.title)}">+</button>
     </article>`;
   }).join('');
   return `${chips}<div class="goals">${cards}
-    <button class="btn wide center" data-act="newGoal" style="min-height:150px">＋ Add a goal</button></div>`;
+    <button class="btn wide center" data-act="newGoal" style="min-height:150px">＋ ضيف جول</button></div>`;
 }
 function yearMap(){
   const y = 2027;
@@ -597,12 +623,12 @@ function yearMap(){
       cells.push(`<i title="${k}" style="${p>0?`background:rgba(110,231,168,${(0.2+p/100*0.8).toFixed(2)})`:'background:rgba(255,255,255,.06)'}"></i>`);
     }
     while(cells.length % 7) cells.push('<i style="background:transparent"></i>');
-    return `<div class="mcard"><div class="mn">${MONS[mi]}<span>${logged?logged+'d':'—'}</span></div>
+    return `<div class="mcard"><div class="mn">${MONS[mi]}<span>${logged?logged+' يوم':'—'}</span></div>
       <div class="wdays">${WD.map(d=>`<b>${d}</b>`).join('')}</div>
       <div class="grid-days">${cells.join('')}</div></div>`;
   }).join('');
   const total = Object.keys(S.days).filter(k=>k.startsWith(y+'-')).length;
-  return `<div class="sub" style="margin:14px 0 12px">Every square is a day of 2027 — it fills as you check habits that day. ${total?`<b style="color:#F6F2E9">${total} day${total>1?'s':''} logged.</b>`:''}</div>
+  return `<div class="sub" style="margin:14px 0 12px">كل مربع يوم من أيام 2027 — بيتلوّن لما تعلّم هابيتسك في اليوم ده. ${total?`<b style="color:#F6F2E9">${total} يوم متسجل.</b>`:''}</div>
     <div class="ymap">${cards}</div>`;
 }
 function lookBack(){
@@ -616,14 +642,14 @@ function lookBack(){
   let bestStreak = 0;
   S.habits.forEach(h=>{ bestStreak = Math.max(bestStreak, streakOf(h.id)); });
   return `<div class="stats" style="margin-top:14px">
-      <div class="stat"><div class="n">${best?esc(best.name):'—'}</div><div class="l">Strongest habit in December</div></div>
-      <div class="stat"><div class="n">${logged}</div><div class="l">Days logged in December</div></div>
-      <div class="stat"><div class="n">${bestStreak}</div><div class="l">Best current streak</div></div>
+      <div class="stat"><div class="n">${best?esc(best.name):'—'}</div><div class="l">أقوى هابيت في ديسمبر</div></div>
+      <div class="stat"><div class="n">${logged}</div><div class="l">أيام متسجلة في ديسمبر</div></div>
+      <div class="stat"><div class="n">${bestStreak}</div><div class="l">أطول سلسلة حاليًا</div></div>
     </div>
     <div class="panels">
-      <div class="panel keep"><h3>Keep</h3><textarea data-panel="keep" placeholder="What worked in 2026?">${esc(S.lookback.keep)}</textarea></div>
-      <div class="panel stop"><h3>Stop</h3><textarea data-panel="stop" placeholder="What do you want less of?">${esc(S.lookback.stop)}</textarea></div>
-      <div class="panel start"><h3>Start</h3><textarea data-panel="start" placeholder="What do you want more of?">${esc(S.lookback.start)}</textarea></div>
+      <div class="panel keep"><h3>كمّل</h3><textarea data-panel="keep" placeholder="إيه اللي نفع في 2026؟">${esc(S.lookback.keep)}</textarea></div>
+      <div class="panel stop"><h3>بطّل</h3><textarea data-panel="stop" placeholder="إيه اللي عايزه أقل؟">${esc(S.lookback.stop)}</textarea></div>
+      <div class="panel start"><h3>ابدأ</h3><textarea data-panel="start" placeholder="إيه اللي عايزه أكتر؟">${esc(S.lookback.start)}</textarea></div>
     </div>`;
 }
 
@@ -657,8 +683,8 @@ function viewHabits(){
   const done = S.habits.filter(h=>rec.habits && rec.habits[h.id]).length;
   const header = `<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 0 14px;flex-wrap:wrap">
       <div><div class="h">${DAYS[dObj.getDay()]} ${dObj.getDate()} ${MONTHS[dObj.getMonth()]}</div>
-      <div class="sub">${done} of ${S.habits.length} habits</div></div>
-      <button class="btn sm" data-act="editHabits">Edit habits</button>
+      <div class="sub">${done} من ${S.habits.length} هابيت</div></div>
+      <button class="btn sm" data-act="editHabits">عدّل الهابيتس</button>
     </div>`;
   const habitCards = S.habits.map(h=>{
     const on = !!(rec.habits && rec.habits[h.id]);
@@ -667,33 +693,33 @@ function viewHabits(){
       <div class="hic" style="background:${h.color}33">${hicon(h.icon, 21, h.color)}</div>
       <div class="hname">${esc(h.name)}</div>
       <div class="hstreak">${st?`${hicon('flame', 13, 'rgba(255,255,255,.8)')}<span>${st}</span>`:''}</div>
-      <button class="del" data-act="habitDel:${h.id}" aria-label="Remove ${esc(h.name)}">✕</button>
-      <button class="chk" data-act="toggle:${h.id}" aria-label="Toggle ${esc(h.name)}" aria-pressed="${on}">
+      <button class="del" data-act="habitDel:${h.id}" aria-label="شيل ${esc(h.name)}">✕</button>
+      <button class="chk" data-act="toggle:${h.id}" aria-label="علّم ${esc(h.name)}" aria-pressed="${on}">
         <svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></button>
     </div>`;
   }).join('');
   const moods = MOODS.map((m,i)=>`<button class="moodbtn ${rec.mood===i?'on':''}" data-act="mood:${i}" title="${m.l}" aria-label="${m.l}">${moodFace(i, 24, rec.mood===i?'#F6F2E9':'#B9C1D4')}</button>`).join('');
   return `<div class="week">
-      <button class="icon-btn" data-act="week:-1" aria-label="Previous week">‹</button>
+      <button class="icon-btn" data-act="week:-1" aria-label="الأسبوع اللي فات">›</button>
       <div class="days">${strip}</div>
-      <button class="icon-btn" data-act="week:1" aria-label="Next week">›</button>
+      <button class="icon-btn" data-act="week:1" aria-label="الأسبوع اللي جاي">‹</button>
     </div>
     ${header}
     ${habitCards}
     <div class="card pad journal">
       <div style="display:flex;align-items:center;justify-content:space-between">
-        <h2 class="h">Journal</h2>
+        <h2 class="h">اليوميات</h2>
         <span class="sub" id="moodLabel">${rec.mood!=null?MOODS[rec.mood].l:''}</span>
       </div>
       <div class="moods">${moods}</div>
-      <textarea class="jtext" id="jtext" placeholder="How was the day?">${esc(rec.journal||'')}</textarea>
-      <div class="connected"><span>Connected to ${S.habits.length} habits</span>
-        <span class="auto">Autosaved</span></div>
+      <textarea class="jtext" id="jtext" placeholder="اليوم كان إيه؟">${esc(rec.journal||'')}</textarea>
+      <div class="connected"><span>متوصل بـ ${S.habits.length} هابيت</span>
+        <span class="auto">بيتحفظ لوحده</span></div>
     </div>`;
 }
 
 /* ============ view: money ============ */
-const EGP = n => 'EGP ' + fmt(n);
+const EGP = n => fmt(n) + ' ج.م';
 function monthKeyOf(d){ return d.slice(0,7); }
 function viewMoney(){
   const now = new Date();
@@ -712,7 +738,7 @@ function viewMoney(){
     months.push({key, label:MONS[d.getMonth()], mi, mo});
   }
   const max = Math.max(1, ...months.map(m=>Math.max(m.mi,m.mo)));
-  const bars = months.map(m=>`<div class="bars" title="${m.label}: in ${fmt(m.mi)} / out ${fmt(m.mo)}">
+  const bars = months.map(m=>`<div class="bars" title="${m.label}: داخل ${fmt(m.mi)} / خارج ${fmt(m.mo)}">
       <div class="barpair">
         <div class="bar in" style="height:${m.mi?Math.max(2, m.mi/max*100):0}%"></div>
         <div class="bar out" style="height:${m.mo?Math.max(2, m.mo/max*100):0}%"></div>
@@ -720,53 +746,53 @@ function viewMoney(){
       <div class="barlbl">${m.label}</div></div>`).join('');
   const dir = S.ui.txDir || 'out';
   const rows = S.money.tx.slice().sort((a,b)=> b.date.localeCompare(a.date)).map(t=>`
-    <tr><td>${esc(t.desc)}</td><td class="cat hideph">${esc(t.cat||'Other')}</td>
+    <tr><td>${esc(t.desc)}</td><td class="cat hideph">${esc(t.cat||'تاني')}</td>
       <td class="cat">${parseISO(t.date).getDate()} ${MONS[parseISO(t.date).getMonth()]}</td>
-      <td class="amt ${t.dir}">${t.dir==='in'?'+':'−'}${fmt(t.amount)}</td>
-      <td style="width:34px"><button class="x" data-act="txDel:${t.id}" aria-label="Delete">✕</button></td></tr>`).join('');
+      <td class="amt ${t.dir}"><span dir="ltr" style="unicode-bidi:isolate">${t.dir==='in'?'+':'−'}${fmt(t.amount)}</span></td>
+      <td style="width:34px"><button class="x" data-act="txDel:${t.id}" aria-label="امسح">✕</button></td></tr>`).join('');
   const recRows = S.money.recurring.map(r=>`<div class="r"><span>${esc(r.name)}</span>
       <span style="display:flex;gap:10px;align-items:center"><b>${EGP(r.amount)}</b>
-      <button class="x" data-act="recDel:${r.id}" aria-label="Delete">✕</button></span></div>`).join('');
+      <button class="x" data-act="recDel:${r.id}" aria-label="امسح">✕</button></span></div>`).join('');
   return `<div class="money-top">
     <div class="card pad kept">
-      <div class="sub">Kept in ${mname}</div>
+      <div class="sub">اللي اتحوش في ${mname}</div>
       <div class="big">${EGP(kept)}</div>
       <div class="kv">
-        <div><span>Money in</span><b style="color:#8CF0BE">${EGP(inSum)}</b></div>
-        <div><span>Money out</span><b style="color:#FFB4A8">${EGP(outSum)}</b></div>
+        <div><span>داخل</span><b style="color:#8CF0BE">${EGP(inSum)}</b></div>
+        <div><span>خارج</span><b style="color:#FFB4A8">${EGP(outSum)}</b></div>
       </div>
     </div>
     <div class="card pad">
       <div style="display:flex;justify-content:space-between;align-items:center">
-        <div class="sub">Money in vs out</div>
-        <div class="sub" style="font-size:11px"><span style="color:#F6F2E9">■</span> in &nbsp;<span style="color:#39425A">■</span> out</div>
+        <div class="sub">داخل وخارج</div>
+        <div class="sub" style="font-size:11px"><span style="color:#F6F2E9">■</span> داخل &nbsp;<span style="color:#39425A">■</span> خارج</div>
       </div>
       <div class="chart">${bars}</div>
     </div>
   </div>
   <div class="card pad" style="margin-top:16px">
-    <h2 class="h" style="margin-bottom:6px">Transactions</h2>
-    ${S.money.tx.length?`<table class="tx"><thead><tr><th>What it was for</th><th class="hideph">Category</th><th>Date</th><th style="text-align:right">Amount</th><th></th></tr></thead><tbody>${rows}</tbody></table>`
-      :`<div class="empty" style="margin:12px 0">Nothing logged yet. Add your first entry below — it stays on this device.</div>`}
+    <h2 class="h" style="margin-bottom:6px">المعاملات</h2>
+    ${S.money.tx.length?`<table class="tx"><thead><tr><th>كان لإيه</th><th class="hideph">التصنيف</th><th>التاريخ</th><th style="text-align:end">المبلغ</th><th></th></tr></thead><tbody>${rows}</tbody></table>`
+      :`<div class="empty" style="margin:12px 0">مفيش حاجة متسجلة لسه. ضيف أول حاجة تحت — بتتسجل على الجهاز ده بس.</div>`}
     <div class="addrow">
-      <input class="field" id="txDesc" placeholder="What was it for?" autocomplete="off">
-      <input class="field" id="txAmt" placeholder="Amount" inputmode="decimal" autocomplete="off">
+      <input class="field" id="txDesc" placeholder="كان لإيه؟" autocomplete="off">
+      <input class="field" id="txAmt" placeholder="المبلغ" inputmode="decimal" autocomplete="off">
       <select class="field" id="txCat">${TX_CATS.map(c=>`<option value="${c}">${c}</option>`).join('')}</select>
       <div class="seg">
-        <button class="${dir==='in'?'on':''}" data-act="txDir:in">In</button>
-        <button class="${dir==='out'?'on':''}" data-act="txDir:out">Out</button>
+        <button class="${dir==='in'?'on':''}" data-act="txDir:in">داخل</button>
+        <button class="${dir==='out'?'on':''}" data-act="txDir:out">خارج</button>
       </div>
-      <button class="btn" data-act="txAdd">Add</button>
+      <button class="btn" data-act="txAdd">ضيف</button>
     </div>
   </div>
   <div class="card pad" style="margin-top:16px">
-    <h2 class="h" style="margin-bottom:4px">Recurring</h2>
-    <div class="sub">Rent, bills, subscriptions.</div>
-    <div class="recur">${recRows || '<div class="empty">No recurring items yet.</div>'}</div>
+    <h2 class="h" style="margin-bottom:4px">مصاريف ثابتة</h2>
+    <div class="sub">إيجار، فواتير، اشتراكات.</div>
+    <div class="recur">${recRows || '<div class="empty">مفيش مصاريف ثابتة لسه.</div>'}</div>
     <div class="addrow rec">
-      <input class="field" id="recName" placeholder="Name" autocomplete="off">
-      <input class="field" id="recAmt" placeholder="Amount" inputmode="decimal" autocomplete="off">
-      <button class="btn" data-act="recAdd">Add</button>
+      <input class="field" id="recName" placeholder="الاسم" autocomplete="off">
+      <input class="field" id="recAmt" placeholder="المبلغ" inputmode="decimal" autocomplete="off">
+      <button class="btn" data-act="recAdd">ضيف</button>
     </div>
   </div>`;
 }
@@ -779,22 +805,22 @@ function viewLists(){
       <div class="lhead"><span class="ldot" style="background:${l.color}"></span>
         <span class="lname">${esc(l.name)}</span>
         <span class="lcount">${done}/${l.items.length}</span>
-        <button class="x" data-act="listDel:${l.id}" aria-label="Delete list">✕</button>
+        <button class="x" data-act="listDel:${l.id}" aria-label="امسح الليستة">✕</button>
       </div>
       ${l.items.map(i=>`<div class="li ${i.done?'done':''}">
-        <button class="box" data-act="liToggle:${l.id}:${i.id}" aria-label="Toggle ${esc(i.text)}">
+        <button class="box" data-act="liToggle:${l.id}:${i.id}" aria-label="علّم ${esc(i.text)}">
           <svg viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></button>
         <span class="lt">${esc(i.text)}</span>
-        <button class="x" data-act="liDel:${l.id}:${i.id}" aria-label="Delete">✕</button>
-      </div>`).join('') || `<div class="sub" style="padding:6px 0 2px">Nothing here yet.</div>`}
+        <button class="x" data-act="liDel:${l.id}:${i.id}" aria-label="امسح">✕</button>
+      </div>`).join('') || `<div class="sub" style="padding:6px 0 2px">مفيش حاجة هنا لسه.</div>`}
       <div class="ladd">
-        <input id="add-${l.id}" placeholder="Add to ${esc(l.name)}" autocomplete="off">
-        <button data-act="liAdd:${l.id}" aria-label="Add item">+</button>
+        <input id="add-${l.id}" placeholder="ضيف في ${esc(l.name)}" autocomplete="off">
+        <button data-act="liAdd:${l.id}" aria-label="ضيف عنصر">+</button>
       </div>
     </div>`;
   }).join('');
   return `<div class="lists">${cards}
-    <button class="btn wide center" data-act="listNew" style="min-height:160px">＋ New list</button></div>`;
+    <button class="btn wide center" data-act="listNew" style="min-height:160px">＋ ليستة جديدة</button></div>`;
 }
 
 /* ============ modal ============ */
@@ -805,57 +831,57 @@ function openModal(html){
 function closeModal(){ document.getElementById('modalBg').classList.remove('on'); }
 function goalModal(goal){
   const g = goal || {id:'', title:'', catId:'growth', unit:'times', target:12, cur:0, habitId:null, subs:[]};
-  openModal(`<h3>${goal?'Edit goal':'New goal'}</h3>
-    <div class="mrow"><label>Goal</label><input id="mgTitle" value="${esc(g.title)}" placeholder="e.g. Read 24 books"></div>
-    <div class="mrow"><label>Category</label><select id="mgCat">${allCats().map(c=>`<option value="${c.id}" ${c.id===g.catId?'selected':''}>${c.name}</option>`).join('')}</select></div>
+  openModal(`<h3>${goal?'عدّل الجول':'جول جديد'}</h3>
+    <div class="mrow"><label>الجول</label><input id="mgTitle" value="${esc(g.title)}" placeholder="مثال: اقرأ 24 كتاب"></div>
+    <div class="mrow"><label>التصنيف</label><select id="mgCat">${allCats().map(c=>`<option value="${c.id}" ${c.id===g.catId?'selected':''}>${c.name}</option>`).join('')}</select></div>
     <div class="mrow" style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
-      <div><label>Target</label><input id="mgTarget" inputmode="numeric" value="${g.target}"></div>
-      <div><label>Done so far</label><input id="mgCur" inputmode="numeric" value="${g.cur}"></div>
+      <div><label>الهدف</label><input id="mgTarget" inputmode="numeric" value="${g.target}"></div>
+      <div><label>وصلت لكام</label><input id="mgCur" inputmode="numeric" value="${g.cur}"></div>
     </div>
-    <div class="mrow"><label>Unit (books, sessions, EGP…)</label><input id="mgUnit" value="${esc(g.unit)}" placeholder="books"></div>
-    <div class="mrow"><label>Helped by a habit</label><select id="mgHabit"><option value="">— none —</option>
+    <div class="mrow"><label>الوحدة (كتب، تمرينة، ج.م…)</label><input id="mgUnit" value="${esc(g.unit)}" placeholder="كتب"></div>
+    <div class="mrow"><label>بمساعدة هابيت</label><select id="mgHabit"><option value="">— مفيش —</option>
       ${S.habits.map(h=>`<option value="${h.id}" ${h.id===g.habitId?'selected':''}>${esc(h.name)}</option>`).join('')}</select></div>
     <div class="mact">
-      <button class="btn" data-act="closeModal">Cancel</button>
-      <button class="btn primary" data-act="goalSave:${g.id}">Save</button>
+      <button class="btn" data-act="closeModal">إلغاء</button>
+      <button class="btn primary" data-act="goalSave:${g.id}">حفظ</button>
     </div>
-    ${goal?`<div class="mact" style="margin-top:8px"><button class="btn ghost" data-act="goalDel:${g.id}" style="color:#FFB4A8">Delete goal</button></div>`:''}`);
+    ${goal?`<div class="mact" style="margin-top:8px"><button class="btn ghost" data-act="goalDel:${g.id}" style="color:#FFB4A8">امسح الجول</button></div>`:''}`);
 }
 function subModal(goalId){
-  openModal(`<h3>Add a sub-goal</h3>
-    <div class="mrow"><label>Sub-goal</label><input id="msTitle" placeholder="e.g. 12 books before June"></div>
+  openModal(`<h3>ضيف جول فرعي</h3>
+    <div class="mrow"><label>الجول الفرعي</label><input id="msTitle" placeholder="مثال: 12 كتاب قبل يونيو"></div>
     <div class="mrow" style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
-      <div><label>Target</label><input id="msTarget" inputmode="numeric" value="12"></div>
-      <div><label>Done</label><input id="msCur" inputmode="numeric" value="0"></div>
+      <div><label>الهدف</label><input id="msTarget" inputmode="numeric" value="12"></div>
+      <div><label>وصلت</label><input id="msCur" inputmode="numeric" value="0"></div>
     </div>
-    <div class="mact"><button class="btn" data-act="closeModal">Cancel</button>
-      <button class="btn primary" data-act="subSave:${goalId}">Add</button></div>`);
+    <div class="mact"><button class="btn" data-act="closeModal">إلغاء</button>
+      <button class="btn primary" data-act="subSave:${goalId}">ضيف</button></div>`);
 }
 function habitsModal(){
-  openModal(`<h3>Edit habits</h3>
+  openModal(`<h3>عدّل الهابيتس</h3>
     ${S.habits.map(h=>`<div class="mrow" style="display:flex;gap:8px;align-items:center">
         <span style="width:22px;display:grid;place-items:center">${hicon(h.icon, 19, h.color)}</span>
         <input value="${esc(h.name)}" data-habitname="${h.id}" style="flex:1;background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:12px;padding:10px 12px">
         <button class="btn sm" data-act="habitDel:${h.id}">✕</button></div>`).join('')}
     <div class="mrow" style="display:flex;gap:8px;margin-top:14px">
-      <input id="newHabit" placeholder="New habit" style="flex:1;background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:12px;padding:10px 12px">
-      <button class="btn" data-act="habitAdd">Add</button>
+      <input id="newHabit" placeholder="هابيت جديد" style="flex:1;background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:12px;padding:10px 12px">
+      <button class="btn" data-act="habitAdd">ضيف</button>
     </div>
-    <div class="mact"><button class="btn primary" data-act="closeModal">Done</button></div>`);
+    <div class="mact"><button class="btn primary" data-act="closeModal">تمام</button></div>`);
 }
 function catModal(){
-  openModal(`<h3>Add a category</h3>
-    <div class="mrow"><label>Name</label><input id="mcName" placeholder="e.g. Faith"></div>
-    <div class="mrow"><label>Colour</label><select id="mcColor">${['#FFC46B','#6EE7A8','#8AB4FF','#C79BFF','#FF9EB5','#5EEAD4'].map(c=>`<option value="${c}">${c}</option>`).join('')}</select></div>
-    <div class="mact"><button class="btn" data-act="closeModal">Cancel</button>
-      <button class="btn primary" data-act="catSave">Add</button></div>`);
+  openModal(`<h3>ضيف تصنيف</h3>
+    <div class="mrow"><label>الاسم</label><input id="mcName" placeholder="مثال: الدين"></div>
+    <div class="mrow"><label>اللون</label><select id="mcColor">${['#FFC46B','#6EE7A8','#8AB4FF','#C79BFF','#FF9EB5','#5EEAD4'].map(c=>`<option value="${c}">${c}</option>`).join('')}</select></div>
+    <div class="mact"><button class="btn" data-act="closeModal">إلغاء</button>
+      <button class="btn primary" data-act="catSave">ضيف</button></div>`);
 }
 function listModal(){
-  openModal(`<h3>New list</h3>
-    <div class="mrow"><label>Name</label><input id="mlName" placeholder="e.g. Recipes"></div>
-    <div class="mrow"><label>Colour</label><select id="mlColor">${['#8AB4FF','#C79BFF','#6EE7A8','#FF9EB5','#FFC46B','#5EEAD4'].map(c=>`<option value="${c}">${c}</option>`).join('')}</select></div>
-    <div class="mact"><button class="btn" data-act="closeModal">Cancel</button>
-      <button class="btn primary" data-act="listSave">Create</button></div>`);
+  openModal(`<h3>ليستة جديدة</h3>
+    <div class="mrow"><label>الاسم</label><input id="mlName" placeholder="مثال: أكلات"></div>
+    <div class="mrow"><label>اللون</label><select id="mlColor">${['#8AB4FF','#C79BFF','#6EE7A8','#FF9EB5','#FFC46B','#5EEAD4'].map(c=>`<option value="${c}">${c}</option>`).join('')}</select></div>
+    <div class="mact"><button class="btn" data-act="closeModal">إلغاء</button>
+      <button class="btn primary" data-act="listSave">اعمل</button></div>`);
 }
 
 /* ============ render ============ */
@@ -864,16 +890,16 @@ function render(){
   renderSidebar(); renderTabs();
   const t = S.ui.tab;
   let html='';
-  if(t==='Habits') html = viewHabits();
-  else if(t==='Money') html = viewMoney();
-  else if(t==='Lists') html = viewLists();
+  if(t==='هابيتس') html = viewHabits();
+  else if(t==='فلوس') html = viewMoney();
+  else if(t==='ليستس') html = viewLists();
   else html = view2027();
   document.getElementById('view').innerHTML = html + footer();
 }
 
 function footer(){
-  return `<div class="foot">Saved on this device only — no account, nothing sent anywhere.<br>
-    <button data-act="export">Export a backup</button> · <button data-act="resetAsk">Reset everything</button> · v1</div>`;
+  return `<div class="foot">البيانات متسجلة على الجهاز ده بس — مفيش حساب ومفيش حاجة بتتبعت.<br>
+    <button data-act="export">نزّل باك أب</button> · <button data-act="resetAsk">امسح كل حاجة</button> · نسخة 1</div>`;
 }
 /* ============ actions ============ */
 function setTab(t){ S.ui.tab=t; save(); render(); window.scrollTo({top:0}); }
@@ -881,16 +907,16 @@ function addTx(){
   const d = document.getElementById('txDesc'), a = document.getElementById('txAmt');
   if(!d || !a) return;
   const amt = parseFloat(String(a.value).replace(/[^\d.]/g,''));
-  if(!d.value.trim() || !isFinite(amt) || amt<=0){ toast('Add a description and an amount'); return; }
+  if(!d.value.trim() || !isFinite(amt) || amt<=0){ toast('اكتب الوصف والمبلغ'); return; }
   const catSel = document.getElementById('txCat');
   S.money.tx.push({id:uid('t'), desc:d.value.trim(), amount:amt, cat:catSel?catSel.value:'Other',
     date:todayISO(), dir:S.ui.txDir||'out'});
-  save(); render(); toast('Added');
+  save(); render(); toast('اتضاف');
 }
 function addRec(){
   const n=document.getElementById('recName'), a=document.getElementById('recAmt');
   const amt=parseFloat(String(a.value).replace(/[^\d.]/g,''));
-  if(!n.value.trim() || !isFinite(amt)||amt<=0){ toast('Add a name and an amount'); return; }
+  if(!n.value.trim() || !isFinite(amt)||amt<=0){ toast('اكتب الاسم والمبلغ'); return; }
   S.money.recurring.push({id:uid('r'), name:n.value.trim(), amount:amt});
   save(); render(); toast('Added');
 }
@@ -910,11 +936,11 @@ function addHabit(){
 }
 function saveGoal(id){
   const title = document.getElementById('mgTitle').value.trim();
-  if(!title){ toast('Give the goal a name'); return; }
+  if(!title){ toast('اكتب اسم الجول'); return; }
   const catId = document.getElementById('mgCat').value;
   const target = Math.max(1, parseFloat(document.getElementById('mgTarget').value)||1);
   const cur = Math.max(0, parseFloat(document.getElementById('mgCur').value)||0);
-  const unit = document.getElementById('mgUnit').value.trim() || 'times';
+  const unit = document.getElementById('mgUnit').value.trim() || 'مرة';
   const habitId = document.getElementById('mgHabit').value || null;
   if(id){
     const g = S.goals.find(x=>x.id===id);
@@ -922,11 +948,11 @@ function saveGoal(id){
   } else {
     S.goals.push({id:uid('g'), title, catId, target, cur, unit, habitId, subs:[]});
   }
-  save(); closeModal(); render(); toast('Saved');
+  save(); closeModal(); render(); toast('اتحفظ');
 }
 function saveSub(gid){
   const g = S.goals.find(x=>x.id===gid); if(!g) return;
-  const title = document.getElementById('msTitle').value.trim(); if(!title){ toast('Name the sub-goal'); return; }
+  const title = document.getElementById('msTitle').value.trim(); if(!title){ toast('اكتب اسم الجول الفرعي'); return; }
   const target = Math.max(1, parseFloat(document.getElementById('msTarget').value)||1);
   const cur = Math.max(0, parseFloat(document.getElementById('msCur').value)||0);
   g.subs = g.subs||[]; g.subs.push({id:uid('s'), title, target, cur});
@@ -943,7 +969,7 @@ document.addEventListener('click', e=>{
   if(a==='newCat'){ catModal(); return; }
   if(a==='catSave'){
     const n=document.getElementById('mcName').value.trim();
-    if(!n){ toast('Name the category'); return; }
+    if(!n){ toast('اكتب اسم التصنيف'); return; }
     S.cats = S.cats||[]; S.cats.push({id:uid('c'), name:n, color:document.getElementById('mcColor').value});
     save(); closeModal(); render(); return;
   }
@@ -956,7 +982,7 @@ document.addEventListener('click', e=>{
   }
   if(a==='goalSave'){ saveGoal(b||''); return; }
   if(a==='goalDel'){
-    S.goals = S.goals.filter(g=>g.id!==b); save(); closeModal(); render(); toast('Goal deleted'); return;
+    S.goals = S.goals.filter(g=>g.id!==b); save(); closeModal(); render(); toast('الجول اتمسح'); return;
   }
   if(a==='subAdd'){ subModal(b); return; }
   if(a==='subSave'){ saveSub(b); return; }
@@ -996,7 +1022,7 @@ document.addEventListener('click', e=>{
     rec.mood = (rec.mood===Number(b)) ? null : Number(b);
     save(); render(); return;
   }
-  if(a==='saveJournal'){ save(); toast('Saved'); return; }
+  if(a==='saveJournal'){ save(); toast('اتحفظ'); return; }
   if(a==='txDir'){ S.ui.txDir=b; save(); render(); return; }
   if(a==='txAdd'){ addTx(); return; }
   if(a==='txDel'){ S.money.tx = S.money.tx.filter(t=>t.id!==b); save(); render(); return; }
@@ -1012,7 +1038,7 @@ document.addEventListener('click', e=>{
   }
   if(a==='listNew'){ listModal(); return; }
   if(a==='listSave'){
-    const n=document.getElementById('mlName').value.trim(); if(!n){ toast('Name the list'); return; }
+    const n=document.getElementById('mlName').value.trim(); if(!n){ toast('اكتب اسم الليستة'); return; }
     S.lists.push({id:uid('l'), name:n, color:document.getElementById('mlColor').value, items:[]});
     save(); closeModal(); render(); return;
   }
@@ -1022,18 +1048,18 @@ document.addEventListener('click', e=>{
   if(a==='export'){
     const blob = new Blob([JSON.stringify(S,null,2)], {type:'application/json'});
     const url = URL.createObjectURL(blob); const a2=document.createElement('a');
-    a2.href=url; a2.download='2027-planner-backup.json'; document.body.appendChild(a2); a2.click();
-    a2.remove(); setTimeout(()=>URL.revokeObjectURL(url), 2000); toast('Backup downloaded'); return;
+    a2.href=url; a2.download='planner-2027-backup.json'; document.body.appendChild(a2); a2.click();
+    a2.remove(); setTimeout(()=>URL.revokeObjectURL(url), 2000); toast('الباك أب اتنزل'); return;
   }
   if(a==='resetAsk'){
-    openModal(`<h3>Reset everything?</h3>
-      <div class="sub" style="margin-bottom:6px">This clears every habit, goal, entry and note on this device. Export a backup first if you want to keep it.</div>
-      <div class="mact"><button class="btn" data-act="closeModal">Keep my data</button>
-      <button class="btn primary" data-act="resetDo" style="background:#FFB4A8">Reset</button></div>`); return;
+    openModal(`<h3>تمسح كل حاجة؟</h3>
+      <div class="sub" style="margin-bottom:6px">ده هيمسح كل الهابيتس والجولز والملاحظات على الجهاز ده. نزّل باك أب الأول لو عايز تحتفظ بحاجة.</div>
+      <div class="mact"><button class="btn" data-act="closeModal">سيب بياناتي</button>
+      <button class="btn primary" data-act="resetDo" style="background:#FFB4A8">امسح</button></div>`); return;
   }
   if(a==='resetDo'){
     try{ localStorage.removeItem(KEY); }catch(e){}
-    S = seed(); closeModal(); render(); toast('Reset'); return;
+    S = seed(); closeModal(); render(); toast('اتمسح'); return;
   }
 });
 
@@ -1076,18 +1102,18 @@ function openSearch(){
 function runSearch(q){
   const box = document.getElementById('searchResults');
   q = (q||'').trim().toLowerCase();
-  if(!q){ box.innerHTML='<div class="sres" style="color:var(--muted2)">Type to search your goals, habits, lists and money.</div>'; return; }
+  if(!q){ box.innerHTML='<div class="sres" style="color:var(--muted2)">اكتب عشان تدوّر في جولزك وهابيتسك وليستسك وفلوسك.</div>'; return; }
   const out=[];
-  S.goals.filter(g=>g.title.toLowerCase().includes(q)).forEach(g=>out.push({kind:'Goal', label:g.title, sub:`${fmt(g.cur)} of ${fmt(g.target)}`, act:'tab:2027'}));
-  S.habits.filter(h=>h.name.toLowerCase().includes(q)).forEach(h=>out.push({kind:'Habit', label:h.name, sub:'Habits', act:'tab:Habits'}));
+  S.goals.filter(g=>g.title.toLowerCase().includes(q)).forEach(g=>out.push({kind:'جول', label:g.title, sub:`${fmt(g.cur)} من ${fmt(g.target)}`, act:'tab:2027'}));
+  S.habits.filter(h=>h.name.toLowerCase().includes(q)).forEach(h=>out.push({kind:'هابيت', label:h.name, sub:'هابيتس', act:'tab:هابيتس'}));
   S.lists.forEach(l=>{
-    if(l.name.toLowerCase().includes(q)) out.push({kind:'List', label:l.name, sub:`${l.items.length} items`, act:'tab:Lists'});
-    l.items.filter(i=>i.text.toLowerCase().includes(q)).forEach(i=>out.push({kind:'Item', label:i.text, sub:l.name, act:'tab:Lists'}));
+    if(l.name.toLowerCase().includes(q)) out.push({kind:'ليستة', label:l.name, sub:`${l.items.length} عنصر`, act:'tab:ليستس'});
+    l.items.filter(i=>i.text.toLowerCase().includes(q)).forEach(i=>out.push({kind:'عنصر', label:i.text, sub:l.name, act:'tab:ليستس'}));
   });
-  S.money.tx.filter(t=>t.desc.toLowerCase().includes(q)).forEach(t=>out.push({kind:'Money', label:t.desc, sub:EGP(t.amount), act:'tab:Money'}));
+  S.money.tx.filter(t=>t.desc.toLowerCase().includes(q)).forEach(t=>out.push({kind:'فلوس', label:t.desc, sub:EGP(t.amount), act:'tab:فلوس'}));
   box.innerHTML = out.length ? out.slice(0,20).map(r=>`<button class="sres" data-act="${r.act}">
       <span class="kind">${r.kind}</span><span style="flex:1">${esc(r.label)}</span><span class="sub">${esc(r.sub)}</span></button>`).join('')
-    : '<div class="sres" style="color:var(--muted2)">Nothing found.</div>';
+    : '<div class="sres" style="color:var(--muted2)">مفيش نتايج.</div>';
   box.querySelectorAll('[data-act]').forEach(b=>b.addEventListener('click', ()=>{
     document.getElementById('searchWrap').classList.remove('on');
   }));
